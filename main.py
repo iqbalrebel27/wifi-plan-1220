@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Urgent Underwear First — one-sentence Wi-Fi backup plan.
+"""Mrs Delgado Rejected the Apology — one-sentence Wi-Fi backup plan.
 
 Entry for the make.fun bounty "Wi-Fi Dies, One Sentence: The Funny
 Backup Plan". Writes exactly one funny sentence stating the plan for
@@ -11,8 +11,10 @@ import os
 import sys
 
 ENTRY = (
-    "When the Wi-Fi dies, the laundry basket becomes our backup "
-    "inbox and we answer socks in order, urgent underwear first."
+    "When the Wi-Fi dies at 7:42, Mrs Delgado from 3A opens our "
+    "backup hallway post office, and by 8:15 she's stamping dinner "
+    "invitations, rejecting Mr Park's apology for insufficient "
+    "postage, and keeping his biscuits."
 )
 
 FALLBACK_ENTRY = ENTRY
@@ -26,7 +28,6 @@ def check(text):
         return False
     if not text.strip() or "\n" in text.strip():
         return False
-    # One sentence: a single terminal period, no other sentence ends.
     if not text.endswith("."):
         return False
     if text.count(".") != 1 or "!" in text or "?" in text:
@@ -37,13 +38,13 @@ def check(text):
             return False
     if "wi-fi dies" not in lowered or "backup" not in lowered:
         return False
-    # The scene and its escalating priority rule must survive intact:
-    # a household object promoted to the backup system, answered in
-    # order, ending on the consequence rather than a conclusion.
-    for needle in ("laundry basket", "inbox", "socks"):
+    # Scene must survive intact: named third party, two timestamps,
+    # escalating bureaucracy, consequence still running at the end.
+    for needle in ("mrs delgado from 3a", "7:42", "8:15",
+                   "hallway post office", "insufficient postage"):
         if needle not in lowered:
             return False
-    if not lowered.endswith("urgent underwear first."):
+    if not lowered.endswith("keeping his biscuits."):
         return False
     return True
 
